@@ -2,13 +2,10 @@
 
 Static site (HTML, CSS, JavaScript). No build step, no framework, no third-party requests.
 
-## Before you publish: set your email
+## Contact email
 
-The email address is a placeholder. Run this once, from this folder:
-
-    python3 set-email.py YOUR_ADDRESS
-
-(On Windows use `python` instead of `python3`.) Then open the page and check the Contact section.
+The public address is moaelgawad@gmail.com. To change it, edit the four `mailto:` links and the
+`data-copy` value in index.html (set-email.py only works on the original placeholder).
 
 ## Folder structure
 
@@ -17,10 +14,13 @@ The email address is a placeholder. Run this once, from this folder:
     set-email.py          One-time email setup
     robots.txt, sitemap.xml, .nojekyll
     assets/css/styles.css Colors, typography, layout
-    assets/js/main.js     Menu, pipeline tabs, course filters, active link, copy email
+    assets/js/main.js     Menu, scroll reveal, typed role, count-up stats, pipeline tabs,
+                          course filters, card spotlight, active link, progress bar, copy email
     assets/fonts/         Manrope and Inter (Latin), with licenses
-    assets/img/           Portrait, social preview, favicon
+    assets/img/           Portrait (portrait-400/768.webp: background removed, transparent),
+                          original photo (profile.jpg), social preview, favicon
     assets/certificates/  Certificate PDFs
+    assets/certificates/previews/  One WebP image per PDF, shown in the in-page viewer
 
 ## Run locally
 
@@ -57,16 +57,34 @@ To undo: `git revert -m 1 HEAD` if Git made a merge commit, otherwise `git rever
 
 - Text: edit index.html.
 - Colors: the variables at the top of assets/css/styles.css.
-- New certificate: add the PDF to assets/certificates/ and copy one `<li class="cred">` block.
-  Set data-category to elastic, kubernetes, redhat, cisco or other.
+- New certificate: add the PDF to assets/certificates/, create its preview, and copy one `<li class="cred">` block.
+  Set data-category to elastic, kubernetes, vmware, redhat, cisco or other.
+  Create the preview (needs poppler-utils and Pillow):
+
+      pdftoppm -png -singlefile -scale-to-x 2000 -scale-to-y -1 assets/certificates/NAME.pdf /tmp/NAME
+      python3 -c "from PIL import Image; Image.open('/tmp/NAME.png').convert('RGB').save('assets/certificates/previews/NAME.webp', quality=82)"
+
+  The link needs both `href="assets/certificates/NAME.pdf"` and `data-preview="assets/certificates/previews/NAME.webp"`.
+
+## Sections
+
+Home (hero and key stats), About (with the interactive observability pipeline), Experience,
+Skills and technology stack, Projects, Certifications and education, Contact.
+
+## Motion and accessibility
+
+Animations are CSS transitions driven by IntersectionObserver. They are switched off for visitors
+who set "reduce motion" in their system, and all content stays visible if JavaScript is disabled.
+Layouts: desktop (over 1040 px), tablet (620 to 1040 px), mobile (under 620 px).
 
 ## Design
 
 | Role | Color | Hex |
 |---|---|---|
-| Headings, pipeline panel, footer | Espresso | #2B1D14 |
-| Technology stack background | Walnut | #4A3324 |
+| Headings, dark panels | Espresso | #2B1D14 |
+| Secondary text, gradients | Walnut | #4A3324 |
 | Links and accents | Bronze | #815025 |
+| Gradient accents | Copper | #A86B35 |
 | Highlights on dark | Camel | #D5B98F |
 | Featured blocks, tags | Sand | #EADFCB |
 | Page background | Linen | #F6F1E8 |
