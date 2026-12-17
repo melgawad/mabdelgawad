@@ -30,8 +30,8 @@ Open http://localhost:8000.
 
 ## Deploy to GitHub Pages
 
-    git clone https://github.com/melgawad/mohamedabdelgawwad.git
-    cd mohamedabdelgawwad
+    git clone https://github.com/melgawad/mabdelgawad.git
+    cd mabdelgawad
     git checkout -b redesign
     git rm -r -q .
 
@@ -49,7 +49,7 @@ Old direct links to those PDFs will stop working. The previous version stays in 
 
 In the repository, under Settings > Pages, keep your current source. It should be "Deploy from a branch",
 branch `main`, folder `/ (root)`. Wait a few minutes, then hard-refresh
-https://melgawad.github.io/mohamedabdelgawwad/.
+https://melgawad.github.io/mabdelgawad/.
 
 To undo: `git revert -m 1 HEAD` if Git made a merge commit, otherwise `git revert HEAD`, then push.
 
